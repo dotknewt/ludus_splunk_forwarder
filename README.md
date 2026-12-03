@@ -15,7 +15,6 @@ Install and configure Splunk Universal Forwarder on Linux and Windows.
 roles:
   - name: dotknewt.ludus_splunk_forwarder
     src: https://github.com/dotknewt/ludus_splunk_forwarder
-    version: 2.0.0
 collections:
   - name: ansible.windows
 ```
