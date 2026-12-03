@@ -46,12 +46,12 @@ class ConsolidatedForwarderStaticContract(unittest.TestCase):
         ] if (ROLE / "tasks").is_dir() else []
 
     def test_role_identity_and_shared_forwarder_defaults_have_clean_namespace(self):
-        self.assertEqual(self.meta.get("galaxy_info", {}).get("role_name"), "splunk_forwarder")
+        self.assertEqual(self.meta.get("galaxy_info", {}).get("role_name"), "ludus_splunk_forwarder")
         self.assertEqual(self.meta.get("galaxy_info", {}).get("author"), "dotknewt")
-        self.assertEqual(self.defaults.get("splunk_version"), "10.6.1.1")
-        self.assertEqual(self.defaults.get("splunk_build"), "b2ae2962645c")
-        self.assertIs(self.defaults.get("splunk_accept_license"), False)
-        self.assertTrue(any(key.startswith("splunk_forwarder_") for key in self.defaults))
+        self.assertEqual(self.defaults.get("ludus_splunk_forwarder_version"), "10.6.1.1")
+        self.assertEqual(self.defaults.get("ludus_splunk_forwarder_build"), "b2ae2962645c")
+        self.assertIs(self.defaults.get("ludus_splunk_forwarder_accept_license"), False)
+        self.assertTrue(any(key.startswith("ludus_splunk_forwarder_") for key in self.defaults))
         self.assertFalse(any(key.startswith(("ludus_splunk_collector_", "splunk_uf_", "splunk_admin_"))
                              for key in self.defaults), "legacy public aliases must be removed")
 
@@ -95,7 +95,7 @@ class ConsolidatedForwarderStaticContract(unittest.TestCase):
         self.assertEqual(len(self.windows_syntax), 1)
         inputs = self.windows_syntax[0].get("vars", {})
         self.assertTrue(inputs)
-        self.assertTrue(all(name.startswith(("splunk_",)) for name in inputs),
+        self.assertTrue(all(name.startswith(("ludus_splunk_forwarder_",)) for name in inputs),
                         "Windows harness must use the shared/forwarder namespaces")
         self.assertFalse(any(name.startswith(("splunk_uf_", "ludus_splunk_collector_")) for name in inputs))
 
@@ -107,7 +107,7 @@ class ConsolidatedForwarderStaticContract(unittest.TestCase):
             and (folder != "templates" or path.name.startswith("windows-"))
         ]
         source = "\n".join(path.read_text() for path in windows_paths)
-        for token in ("splunk_forwarder_", "win_get_url", "win_package", "win_service",
+        for token in ("ludus_splunk_forwarder_", "win_get_url", "win_package", "win_service",
                       "Event Log Readers", "inputs.conf", "outputs.conf"):
             self.assertIn(token.lower(), source.lower(), f"retained Windows flow missing {token}")
         for removed in ("bootstrapPending", "ownership.json", "ludus_splunk_collector_windows_"):

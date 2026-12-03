@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  role_name: splunk_forwarder
+  role_name: ludus_splunk_forwarder
   author: dotknewt
   description: Install and configure Splunk Universal Forwarder on Linux and Windows.
   license: AGPL-3.0-or-later

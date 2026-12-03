@@ -8,8 +8,8 @@
       ansible.builtin.fail:
         msg: This playbook is for --syntax-check only; do not run it normally.
   roles:
-    - role: dotknewt.splunk_forwarder
+    - role: dotknewt.ludus_splunk_forwarder
   vars:
-    splunk_accept_license: true
-    splunk_receiver_ip: "127.0.0.1"
-    splunk_forwarder_linux_admin_password: "Syntax-Only-Password1!"
+    ludus_splunk_forwarder_accept_license: true
+    ludus_splunk_forwarder_receiver_ip: "127.0.0.1"
+    ludus_splunk_forwarder_linux_admin_password: "Syntax-Only-Password1!"

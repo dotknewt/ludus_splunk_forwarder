@@ -3,4 +3,4 @@
 defaultGroup = ludus_collector
 
 [tcpout:ludus_collector]
-server = {{ splunk_receiver_ip }}:{{ splunk_forwarder_receiver_port }}
+server = {{ ludus_splunk_forwarder_receiver_ip }}:{{ _ludus_splunk_forwarder_receiver_port }}

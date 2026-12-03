@@ -42,32 +42,32 @@ class WindowsForwarderStaticContract(unittest.TestCase):
 
     def test_standalone_defaults_and_input_driven_templates_are_retained(self):
         expected = {
-            "splunk_version": "10.6.1.1",
-            "splunk_build": "b2ae2962645c",
-            "splunk_accept_license": False,
-            "splunk_receiver_ip": "",
-            "splunk_receiver_port": 9997,
-            "splunk_forwarder_admin_user": "admin",
-            "splunk_forwarder_install_dir": r"C:\Program Files\SplunkUniversalForwarder",
-            "splunk_forwarder_start_service": True,
+            "ludus_splunk_forwarder_version": "10.6.1.1",
+            "ludus_splunk_forwarder_build": "b2ae2962645c",
+            "ludus_splunk_forwarder_accept_license": False,
+            "ludus_splunk_forwarder_receiver_ip": "",
+            "ludus_splunk_forwarder_receiver_port": 9997,
+            "ludus_splunk_forwarder_admin_user": "admin",
+            "ludus_splunk_forwarder_install_dir": r"C:\Program Files\SplunkUniversalForwarder",
+            "ludus_splunk_forwarder_start_service": True,
         }
         for key, value in expected.items():
             self.assertEqual(self.defaults.get(key), value)
-        self.assertIn("splunk_forwarder_inputs", self.defaults)
-        self.assertIn("splunk_forwarder_inputs", self.inputs_template)
+        self.assertIn("ludus_splunk_forwarder_inputs", self.defaults)
+        self.assertIn("ludus_splunk_forwarder_inputs", self.inputs_template)
         self.assertIn("input.index", self.inputs_template)
-        self.assertIn("splunk_receiver_ip", self.outputs_template)
+        self.assertIn("ludus_splunk_forwarder_receiver_ip", self.outputs_template)
         self.assertNotIn("silk", self.inputs_template.lower())
 
     def test_shared_license_gate_namespaces_templates_and_persisted_windows_paths(self):
-        self.assertEqual(self.defaults.get("splunk_version"), "10.6.1.1")
-        self.assertEqual(self.defaults.get("splunk_build"), "b2ae2962645c")
-        self.assertIs(self.defaults.get("splunk_accept_license"), False)
-        self.assertEqual(self.defaults.get("splunk_receiver_port"), 9997)
-        self.assertEqual(self.defaults.get("splunk_forwarder_admin_user"), "admin")
+        self.assertEqual(self.defaults.get("ludus_splunk_forwarder_version"), "10.6.1.1")
+        self.assertEqual(self.defaults.get("ludus_splunk_forwarder_build"), "b2ae2962645c")
+        self.assertIs(self.defaults.get("ludus_splunk_forwarder_accept_license"), False)
+        self.assertEqual(self.defaults.get("ludus_splunk_forwarder_receiver_port"), 9997)
+        self.assertEqual(self.defaults.get("ludus_splunk_forwarder_admin_user"), "admin")
         self.assertFalse(any(key.startswith(("splunk_uf_", "ludus_splunk_collector_", "splunk_admin_"))
                              for key in self.defaults), "Windows legacy public aliases must be removed")
-        self.assertTrue(any(key.startswith("splunk_forwarder_") for key in self.defaults))
+        self.assertTrue(any(key.startswith("ludus_splunk_forwarder_") for key in self.defaults))
         self.assertEqual(
             {value for key, value in self.defaults.items() if key.endswith("admin_password")},
             {"SplunkLab-ChangeMe1!", "Changeme1!"},
@@ -76,7 +76,7 @@ class WindowsForwarderStaticContract(unittest.TestCase):
 
         gates = [i for i, task in enumerate(self.tasks)
                  if task.get("ansible.builtin.assert", {}).get("that")
-                 and "splunk_accept_license" in str(task["ansible.builtin.assert"]["that"])]
+                 and "ludus_splunk_forwarder_accept_license" in str(task["ansible.builtin.assert"]["that"])]
         mutations = [i for i, task in enumerate(self.tasks)
                      if any(module in task for module in (
                          "ansible.windows.win_service", "ansible.windows.win_stat",
@@ -89,10 +89,10 @@ class WindowsForwarderStaticContract(unittest.TestCase):
         self.assertLess(min(gates), min(mutations),
                         "Windows license gate must precede inspection, download, install, service, and config tasks")
 
-        self.assertIn("splunk_forwarder_inputs", self.inputs_template)
-        self.assertIn("splunk_receiver_ip", self.outputs_template)
-        self.assertIn("splunk_receiver_port", self.outputs_template)
-        install_dir = self.defaults.get("splunk_forwarder_install_dir", "")
+        self.assertIn("ludus_splunk_forwarder_inputs", self.inputs_template)
+        self.assertIn("ludus_splunk_forwarder_receiver_ip", self.outputs_template)
+        self.assertIn("ludus_splunk_forwarder_receiver_port", self.outputs_template)
+        install_dir = self.defaults.get("ludus_splunk_forwarder_install_dir", "")
         self.assertEqual(install_dir, r"C:\Program Files\SplunkUniversalForwarder")
         input_writer = next(task for task in self.tasks
                             if task.get("name") == "Create inputs.conf from template")
@@ -100,11 +100,11 @@ class WindowsForwarderStaticContract(unittest.TestCase):
                              if task.get("name") == "Create outputs.conf from template")
         self.assertEqual(
             input_writer["ansible.windows.win_template"]["dest"],
-            r"{{ splunk_forwarder_install_dir }}\etc\system\local\inputs.conf",
+            r"{{ ludus_splunk_forwarder_install_dir }}\etc\system\local\inputs.conf",
         )
         self.assertEqual(
             output_writer["ansible.windows.win_template"]["dest"],
-            r"{{ splunk_forwarder_install_dir }}\etc\system\local\outputs.conf",
+            r"{{ ludus_splunk_forwarder_install_dir }}\etc\system\local\outputs.conf",
         )
 
     def test_download_install_event_readers_and_service_flow_uses_actual_tasks(self):
@@ -147,8 +147,8 @@ class WindowsForwarderStaticContract(unittest.TestCase):
         template = Environment(trim_blocks=True).from_string(self.inputs_template)
         return template.render(
             ansible_hostname="windows-forwarder",
-            splunk_forwarder_inputs=inputs,
-            splunk_forwarder_render_xml=render_xml,
+            ludus_splunk_forwarder_inputs=inputs,
+            ludus_splunk_forwarder_render_xml=render_xml,
         )
 
     def test_xml_defaults_render_xml_event_log_source(self):
@@ -218,17 +218,17 @@ class WindowsForwarderStaticContract(unittest.TestCase):
         self.assertIn("sourcetype = app:log", rendered)
 
     def test_xml_default_and_validation_assertion_are_present_in_order(self):
-        self.assertIs(self.defaults.get("splunk_forwarder_render_xml"), True)
+        self.assertIs(self.defaults.get("ludus_splunk_forwarder_render_xml"), True)
         license_gate = next(
             index
             for index, task in enumerate(self.tasks)
-            if "splunk_accept_license"
+            if "ludus_splunk_forwarder_accept_license"
             in str(task.get("ansible.builtin.assert", {}).get("that", []))
         )
         xml_validation = next(
             index
             for index, task in enumerate(self.tasks)
-            if "splunk_forwarder_render_xml"
+            if "ludus_splunk_forwarder_render_xml"
             in str(task.get("ansible.builtin.assert", {}).get("that", []))
         )
         self.assertEqual(license_gate, 0)

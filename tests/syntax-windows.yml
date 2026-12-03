@@ -9,11 +9,11 @@
       ansible.builtin.fail:
         msg: Use the authorized Ludus deployment, not this syntax-only playbook.
   vars:
-    splunk_version: "10.6.1.1"
-    splunk_build: b2ae2962645c
-    splunk_accept_license: true
-    splunk_receiver_ip: "10.5.10.11"
-    splunk_forwarder_inputs:
+    ludus_splunk_forwarder_version: "10.6.1.1"
+    ludus_splunk_forwarder_build: b2ae2962645c
+    ludus_splunk_forwarder_accept_license: true
+    ludus_splunk_forwarder_receiver_ip: "10.5.10.11"
+    ludus_splunk_forwarder_inputs:
       - name: "WinEventLog://Security"
         index: wineventlog
       - name: "WinEventLog://Microsoft-Windows-Sysmon/Operational"
@@ -22,4 +22,4 @@
       - name: "WinEventLog://Microsoft-Windows-PowerShell/Operational"
         index: wineventlog
   roles:
-    - role: dotknewt.splunk_forwarder
+    - role: dotknewt.ludus_splunk_forwarder

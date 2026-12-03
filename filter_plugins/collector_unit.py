@@ -125,10 +125,10 @@ def validate_forwarder_unit_execs(unit_text: str) -> bool:
 class FilterModule:
     def filters(self):
         return {
-            "ludus_splunk_collector_validate_forwarder_unit_execs": validate_forwarder_unit_execs,
-            "ludus_splunk_collector_valid_receiver_host": valid_receiver_host,
-            "ludus_splunk_collector_valid_monitor_path": valid_monitor_path,
-            "ludus_splunk_collector_valid_sourcetype": valid_sourcetype,
-            "ludus_splunk_collector_valid_index": valid_index,
-            "ludus_splunk_collector_valid_username": valid_username,
+            "ludus_splunk_forwarder_validate_forwarder_unit_execs": validate_forwarder_unit_execs,
+            "ludus_splunk_forwarder_valid_receiver_host": valid_receiver_host,
+            "ludus_splunk_forwarder_valid_monitor_path": valid_monitor_path,
+            "ludus_splunk_forwarder_valid_sourcetype": valid_sourcetype,
+            "ludus_splunk_forwarder_valid_index": valid_index,
+            "ludus_splunk_forwarder_valid_username": valid_username,
         }

@@ -1,11 +1,11 @@
 [default]
 host = {{ ansible_hostname }}
 
-{% for input in splunk_forwarder_inputs %}
+{% for input in ludus_splunk_forwarder_inputs %}
 [{{ input.name }}]
 disabled = false
 {% set is_event_log = input.name.startswith('WinEventLog://') %}
-{% set render_xml = input.renderXml if input.renderXml is defined else splunk_forwarder_render_xml %}
+{% set render_xml = input.renderXml if input.renderXml is defined else ludus_splunk_forwarder_render_xml %}
 {% if is_event_log and render_xml %}
 renderXml = true
 {% endif %}
